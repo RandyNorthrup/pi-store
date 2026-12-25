@@ -17,6 +17,7 @@
   {
     "code": "https://github.com/RandyNorthrup/pi-home",
     "name": "Pi Home",
-    "about": "The home screen itself"
+    "about": "The home screen itself",
+    "cover": "docs/screenshots/dark.jpg"
   }
 ]

@@ -8,7 +8,7 @@ The list of apps for [Pi Home](https://github.com/RandyNorthrup/pi-home), the ho
 | <img src="covers/pi-motion-studio.jpg" width="96" alt=""> | [**Motion Studio**](https://github.com/RandyNorthrup/pi-motion-studio) | Visuals that move to your music | 4.0.0 |
 | <img src="covers/pi-motion-games.jpg" width="96" alt=""> | [**Motion Games**](https://github.com/RandyNorthrup/pi-motion-games) | Games and worlds for floors and walls | 3.1.0 |
 | <img src="covers/pi-camera-wall.jpg" width="96" alt=""> | [**Camera Wall**](https://github.com/RandyNorthrup/pi-camera-wall) | The cameras of a UniFi console | 1.0.0 |
-|  | [**Pi Home**](https://github.com/RandyNorthrup/pi-home) | The home screen itself | 1.1.0 |
+| <img src="covers/pi-home.jpg" width="96" alt=""> | [**Pi Home**](https://github.com/RandyNorthrup/pi-home) | The home screen itself | 1.1.0 |
 <!-- end of apps -->
 
 ## Getting an app
