@@ -1,0 +1,44 @@
+name: New versions
+
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths: ["apps.json", "scripts/refresh.py"]
+
+permissions:
+  contents: write  # to put new versions into the list
+
+concurrency: new-versions
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "Pillow>=10.0"
+      - name: Look for new versions
+        id: look
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/refresh.py | tee /tmp/news
+        continue-on-error: true  # what could be read is still worth saving. The last step tells about the rest
+      - name: Save them
+        run: |
+          git add catalog.json covers README.md
+          if git diff --cached --quiet; then
+            echo "Nothing is new."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            { echo "chore: new versions"; echo; cat /tmp/news; } | git commit --quiet --file -
+            git push --quiet
+          fi
+      - name: Tell about apps that could not be read
+        if: steps.look.outcome == 'failure'
+        run: exit 1

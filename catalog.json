@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "apps": [
+    {
+      "id": "pi-motion-studio",
+      "name": "Motion Studio",
+      "about": "Visuals that move to your music",
+      "more": "Turns music into light on any surface. It listens through a microphone, a cable, Bluetooth or your computer, finds the beat, and plays visuals that move with it. Map them onto boxes, walls and screens, put them in layers, and run a whole set from a phone, a controller or TouchOSC.",
+      "needs": "a projector, and a microphone or a webcam",
+      "code": "https://github.com/RandyNorthrup/pi-motion-studio",
+      "version": "4.0.0",
+      "commit": "39370e7a6b857cb459411e46048dd17aa50f9762",
+      "date": 1798182904,
+      "size": 2325304,
+      "cover": "covers/pi-motion-studio.jpg"
+    }
+  ]
+}

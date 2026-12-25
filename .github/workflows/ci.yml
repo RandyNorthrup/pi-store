@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest -v
+      - name: Read the list as the newest Pi Home does
+        run: |
+          git clone --quiet --depth 1 https://github.com/RandyNorthrup/pi-home.git ../pi-home
+          LIST="$PWD/catalog.json"
+          cd ../pi-home
+          python - "$LIST" <<'CODE'
+          import json, sys
+          from pi_home import store
+          text = open(sys.argv[1], "rb").read()
+          offers = store.read_list(text, "https://example.org")
+          print(*(f"{offer.name} {offer.version}" for offer in offers), sep="\n")
+          assert len(offers) == len(json.loads(text)["apps"]), "Pi Home leaves an app out"
+          CODE

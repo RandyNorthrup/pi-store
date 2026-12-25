@@ -1,0 +1,22 @@
+[
+  {
+    "code": "https://github.com/RandyNorthrup/pi-motion-studio",
+    "more": "Turns music into light on any surface. It listens through a microphone, a cable, Bluetooth or your computer, finds the beat, and plays visuals that move with it. Map them onto boxes, walls and screens, put them in layers, and run a whole set from a phone, a controller or TouchOSC.",
+    "needs": "a projector, and a microphone or a webcam"
+  },
+  {
+    "code": "https://github.com/RandyNorthrup/pi-motion-games",
+    "more": "Thirty-one games and living worlds for a floor or a wall. A webcam sees the players, so they play with their hands and feet. Whoever wants to join takes a place in the line with a phone.",
+    "needs": "a projector and a webcam"
+  },
+  {
+    "code": "https://github.com/RandyNorthrup/pi-camera-wall",
+    "more": "Shows the cameras of a UniFi console live, side by side or one after the other. It stays in your own network and records nothing. After a power cut it comes back by itself.",
+    "needs": "a UniFi console in the same network"
+  },
+  {
+    "code": "https://github.com/RandyNorthrup/pi-home",
+    "name": "Pi Home",
+    "about": "The home screen itself"
+  }
+]
