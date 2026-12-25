@@ -35,7 +35,7 @@ Git gets exactly the commit that the list names, and the name of a commit is als
 
 The app needs, in a public repository on GitHub:
 
-- a file [`pi-home.json`](https://github.com/RandyNorthrup/pi-home#adding-an-app-of-your-own) with its name, a line about it, a cover and the command that starts it. `packages` names what it needs from Raspberry Pi OS, and `data` where it remembers things.
+- a file [`pi-home.json`](https://github.com/RandyNorthrup/pi-home#adding-an-app-of-your-own) with its name, a line about it, a cover and the command that starts it. `packages` names what it needs from Raspberry Pi OS, and `data` where it remembers things: files and folders with the name of the app in theirs.
 - a release with a tag such as `v1.0.0`.
 
 Then add an entry to `apps.json`:
