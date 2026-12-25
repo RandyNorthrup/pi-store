@@ -13,6 +13,32 @@
       "date": 1798182904,
       "size": 2325304,
       "cover": "covers/pi-motion-studio.jpg"
+    },
+    {
+      "id": "pi-motion-games",
+      "name": "Motion Games",
+      "about": "Games and worlds for floors and walls",
+      "more": "Thirty-one games and living worlds for a floor or a wall. A webcam sees the players, so they play with their hands and feet. Whoever wants to join takes a place in the line with a phone.",
+      "needs": "a projector and a webcam",
+      "code": "https://github.com/RandyNorthrup/pi-motion-games",
+      "version": "3.1.0",
+      "commit": "4d831b0e332c115d10335eeca75429501d26cf63",
+      "date": 1798186481,
+      "size": 40159241,
+      "cover": "covers/pi-motion-games.jpg"
+    },
+    {
+      "id": "pi-camera-wall",
+      "name": "Camera Wall",
+      "about": "The cameras of a UniFi console",
+      "more": "Shows the cameras of a UniFi console live, side by side or one after the other. It stays in your own network and records nothing. After a power cut it comes back by itself.",
+      "needs": "a UniFi console in the same network",
+      "code": "https://github.com/RandyNorthrup/pi-camera-wall",
+      "version": "1.0.0",
+      "commit": "22d6c959441774cdf7efa97499bb9986474c7d64",
+      "date": 1798186479,
+      "size": 915142,
+      "cover": "covers/pi-camera-wall.jpg"
     }
   ]
 }
