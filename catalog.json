@@ -39,6 +39,16 @@
       "date": 1798186479,
       "size": 915142,
       "cover": "covers/pi-camera-wall.jpg"
+    },
+    {
+      "id": "pi-home",
+      "name": "Pi Home",
+      "about": "The home screen itself",
+      "code": "https://github.com/RandyNorthrup/pi-home",
+      "version": "1.1.0",
+      "commit": "cac27b26f5f931aa39b38f37f7e5ac6fd88b8bee",
+      "date": 1798190077,
+      "size": 1012057
     }
   ]
 }
