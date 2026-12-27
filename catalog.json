@@ -8,10 +8,19 @@
       "more": "Turns music into light on any surface. It listens through a microphone, a cable, Bluetooth or your computer, finds the beat, and plays visuals that move with it. Map them onto boxes, walls and screens, put them in layers, and run a whole set from a phone, a controller or TouchOSC.",
       "needs": "a projector, and a microphone or a webcam",
       "code": "https://github.com/RandyNorthrup/pi-motion-studio",
-      "version": "4.2.0",
-      "commit": "8965047ff84a9af3817dcbc9611a5a548887789c",
-      "date": 1798315250,
-      "size": 5254097,
+      "version": "5.0.0",
+      "commit": "cbed3f6b7aad0b5eef1e1ff4b4fae6c80a851714",
+      "date": 1798389873,
+      "size": 8476226,
+      "download": 5760000,
+      "packages": [
+        "gcc",
+        "python3-opencv",
+        "alsa-utils",
+        "bluez-alsa-utils",
+        "libasound2-plugin-bluez",
+        "usbmuxd"
+      ],
       "cover": "covers/pi-motion-studio.jpg"
     },
     {
@@ -25,6 +34,12 @@
       "commit": "4d831b0e332c115d10335eeca75429501d26cf63",
       "date": 1798186481,
       "size": 40159241,
+      "download": 39331840,
+      "packages": [
+        "python3-opencv",
+        "v4l-utils",
+        "alsa-utils"
+      ],
       "cover": "covers/pi-motion-games.jpg"
     },
     {
@@ -38,6 +53,12 @@
       "commit": "22d6c959441774cdf7efa97499bb9986474c7d64",
       "date": 1798186479,
       "size": 915142,
+      "download": 558080,
+      "packages": [
+        "python3-av",
+        "python3-nacl",
+        "python3-websocket"
+      ],
       "cover": "covers/pi-camera-wall.jpg"
     },
     {
@@ -49,6 +70,7 @@
       "commit": "cac27b26f5f931aa39b38f37f7e5ac6fd88b8bee",
       "date": 1798190077,
       "size": 1012057,
+      "download": 598016,
       "cover": "covers/pi-home.jpg"
     }
   ]
