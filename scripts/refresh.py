@@ -26,6 +26,8 @@ FORMAT = 1              # Pi Home refuses a list with another number
 SIDE = 512              # pixels of a cover
 CODE = re.compile(r"https://github\.com/([\w-][\w.-]*/([\w-][\w.-]*))")
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
+PACKAGE = re.compile(r"[a-z0-9][a-z0-9+.-]*[a-z0-9+]")          # these two are the same as in Pi Home (pi_home/apps.py)
+PLACE = re.compile(r"\.\w[\w.-]*(/\w[\w .-]*)*")
 TAG = re.compile(r"v?(\d{1,4}(?:\.\d{1,4}){1,3})")
 BEGIN, END = "<!-- apps -->", "<!-- end of apps -->"
 
@@ -66,6 +68,30 @@ def words(value, what, most):
     return value
 
 
+def names(facts, what, pattern):
+    """A list in pi-home.json, which may be missing."""
+    value = facts.get(what, [])
+    if not isinstance(value, list) or not all(isinstance(one, str) and pattern.fullmatch(one) for one in value):
+        raise Wrong(f"{what} has to be a list of proper names")
+    return value
+
+
+def check_places(facts):
+    """Pi Home may empty a cache at any time, so nothing that an app remembers may be in there. Pi Home itself leaves out what is wrong here, and nobody would notice."""
+    kept, name = names(facts, "data", PLACE), re.findall(r"[^\W_]+", str(facts.get("name", "")).lower())
+    for path in names(facts, "cache", PLACE):
+        if not all(word in path.lower() for word in name):
+            raise Wrong(f"the cache {path} does not have the name of the app in its own")
+        if any(f"{other}/".startswith(f"{path}/") and not (path == other and path.startswith(".cache/")) for other in kept):
+            raise Wrong(f"the cache {path} has something in it that the app remembers")
+
+
+def packed(folder):
+    """About how many bytes come over the network: what Git has got."""
+    facts = dict(line.split(": ") for line in git(folder, "count-objects", "-v").splitlines())
+    return 1024 * (int(facts["size"]) + int(facts["size-pack"]))
+
+
 def picture(file):
     """A cover as a small square JPEG."""
     with Image.open(file) as image:
@@ -88,6 +114,8 @@ def describe(entry, folder, version):
         facts = json.loads(file.read_text(encoding="utf-8"))
         if not isinstance(facts.get("command"), list) or not all(isinstance(word, str) for word in facts["command"]):
             raise Wrong("pi-home.json has no command")
+        check_places(facts)
+        facts["packages"] = names(facts, "packages", PACKAGE)
     elif "name" not in entry:
         raise Wrong("it has no pi-home.json")
     facts = {**facts, **entry}
@@ -98,6 +126,8 @@ def describe(entry, folder, version):
         **({"needs": words(entry["needs"], "what it needs", 100)} if "needs" in entry else {}),
         "code": entry["code"], "version": version, "commit": commit, "date": int(date),
         "size": sum(int(line.split()[3]) for line in git(folder, "ls-tree", "-r", "-l", "HEAD").splitlines() if line.split()[3].isdecimal()),
+        "download": packed(folder),
+        **({"packages": facts["packages"]} if "packages" in facts else {}),
     }
     cover = (folder / facts["cover"]).resolve() if isinstance(facts.get("cover"), str) else None
     if cover is None:
@@ -133,6 +163,9 @@ def collect(entries, before):
             troubles.append(f"{place[2]}: {error}")
             app, cover = before.get(place[2]), None
         if app is not None:
+            old = before.get(place[2], {})
+            if "download" in old and old.get("commit") == app["commit"]:
+                app["download"] = old["download"]       # GitHub does not pack it the same way each time, and that is no news
             apps.append(app)
         if cover is not None:
             covers[f"{app['id']}.jpg"] = cover
