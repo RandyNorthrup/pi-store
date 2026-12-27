@@ -3,6 +3,7 @@
 from io import BytesIO
 import json
 from pathlib import Path
+import random
 import re
 import subprocess
 
@@ -39,17 +40,29 @@ def app(tmp_path):
 ENTRY = {"code": "https://github.com/x/racing", "more": "It is\n fast.", "needs": "a webcam"}
 
 
-def test_an_app(app):
+def test_an_app(app, tmp_path):
+    (tmp_path / "racing" / "noise").write_bytes(random.Random(1).randbytes(50_000))     # noqa: S311
     folder = app()
     found, cover = refresh.describe(ENTRY, folder, "1.2.0")
     assert found["id"] == "racing" and found["name"] == "Racing" and found["more"] == "It is fast." and found["version"] == "1.2.0"
     assert found["commit"] == git(folder, "rev-parse", "HEAD") and found["date"] > 1e9 and found["size"] > 1000 and found["cover"] == "covers/racing.jpg"
+    assert found["packages"] == [] and 40_000 < found["download"] < 80_000
     with Image.open(BytesIO(cover)) as image:
         assert image.size == (512, 512) and image.format == "JPEG"
 
 
+def test_what_an_app_needs_and_what_is_only_a_cache(app):
+    folder = app(packages=["kodi", "libgl1"], data=[".config/racing", ".cache/racing/scores"], cache=[".cache/racing/covers", ".config/racing/tmp"])
+    found, _ = refresh.describe(ENTRY, folder, "1.0.0")
+    assert found["packages"] == ["kodi", "libgl1"] and "cache" not in found, "Pi Home reads that in the app itself"
+    found, _ = refresh.describe(ENTRY, app(data=[".cache/racing"], cache=[".cache/racing"]), "1.0.0")
+    assert found["name"] == "Racing", "a cache of its own may be both"
+
+
 @pytest.mark.parametrize(("facts", "what"), [
     ({"name": ""}, "name"), ({"about": "x" * 81}, "81 letters"), ({"command": "rm"}, "command"), ({"cover": "../secret.png"}, "no picture"), ({"cover": "none.png"}, "no picture"),
+    ({"packages": "kodi"}, "packages"), ({"packages": ["kodi-"]}, "packages"), ({"cache": ".cache/racing"}, "cache"), ({"cache": ["/"]}, "cache"), ({"cache": ["."]}, "cache"), ({"cache": [".cache/racing/../.."]}, "cache"),
+    ({"cache": [".cache/other"]}, "name of the app"), ({"cache": [".config/racing"], "data": [".config/racing/scores"]}, "remembers"), ({"cache": [".config/racing"], "data": [".config/racing"]}, "remembers"),
 ])
 def test_what_is_not_accepted(app, facts, what):
     with pytest.raises(Wrong, match=what):
@@ -78,6 +91,17 @@ def test_an_app_with_a_mistake_stays_as_it_was(monkeypatch):
     before = {"racing": {"id": "racing", "name": "Racing", "version": "1.0.0"}}
     apps, covers, troubles = refresh.collect([ENTRY, {"code": "https://example.org/x"}, {**ENTRY, "code": "https://github.com/x/new"}], before)
     assert apps == [before["racing"]] and not covers and len(troubles) == 3
+
+
+def test_the_same_version_is_no_news(monkeypatch, app):
+    folder = app()
+    monkeypatch.setattr(refresh, "ask", lambda _path: [{"tag_name": "v1.0.0", "draft": False, "prerelease": False}])
+    real, sizes = refresh.git, iter((5000, 6000))
+    monkeypatch.setattr(refresh, "git", lambda place, *words: real(place, "clone", "-q", str(folder), "app") if words[0] == "clone" else real(place, *words))
+    monkeypatch.setattr(refresh, "packed", lambda _folder: next(sizes))
+    first, _, _ = refresh.collect([ENTRY], {})
+    second, _, _ = refresh.collect([ENTRY], {"racing": first[0]})
+    assert first == second and first[0]["download"] == 5000
 
 
 def test_the_list_fits_to_the_apps_and_to_the_pictures():

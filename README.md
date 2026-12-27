@@ -26,7 +26,7 @@ An app that has an update shows it in the store, and *Settings → Apps* updates
 This repository holds only the list. The code of each app stays in its own repository, and each app has its own versions.
 
 - `apps.json` names the repositories, with a few words about each app. People write this file.
-- `catalog.json` is what Pi Home reads: name, version, and the exact commit of each app. `covers/` has the pictures, and the table above comes from the same place. A script writes all three.
+- `catalog.json` is what Pi Home reads: name, version, and the exact commit of each app, how much of it is downloaded, and what it needs from Raspberry Pi OS. So Pi Home can say how much room it takes before somebody gets it. `covers/` has the pictures, and the table above comes from the same place. A script writes all three.
 
 Every two hours an action looks for new releases and writes them into the list, so a new version is in the store soon after its release. An app with a mistake in its new version stays in the list as it was before.
 
@@ -36,7 +36,7 @@ Git gets exactly the commit that the list names, and the name of a commit is als
 
 The app needs, in a public repository on GitHub:
 
-- a file [`pi-home.json`](https://github.com/RandyNorthrup/pi-home#adding-an-app-of-your-own) with its name, a line about it, a cover and the command that starts it. `packages` names what it needs from Raspberry Pi OS, and `data` where it remembers things: files and folders with the name of the app in theirs.
+- a file [`pi-home.json`](https://github.com/RandyNorthrup/pi-home#adding-an-app-of-your-own) with its name, a line about it, a cover and the command that starts it. `packages` names what it needs from Raspberry Pi OS, and `data` where it remembers things: files and folders with the name of the app in theirs. `cache` is optional: folders with things that the app makes or gets again by itself. Pi Home may empty them at any time while the app is not on, so nothing that somebody would miss may be in there.
 - a release with a tag such as `v1.0.0`.
 
 Then add an entry to `apps.json`:
