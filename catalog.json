@@ -49,11 +49,11 @@
       "more": "Shows the cameras of a UniFi console live, side by side or one after the other. It stays in your own network and records nothing. After a power cut it comes back by itself.",
       "needs": "a UniFi console in the same network",
       "code": "https://github.com/RandyNorthrup/pi-camera-wall",
-      "version": "1.1.0",
-      "commit": "e2971d8cdda247d1f3a124143515b852b4d0a7ef",
-      "date": 1798392060,
-      "size": 942910,
-      "download": 567296,
+      "version": "1.2.0",
+      "commit": "41292f1bc810d0a0df719125a46c30f9ca264a1e",
+      "date": 1798751668,
+      "size": 949353,
+      "download": 571392,
       "packages": [
         "python3-av",
         "python3-nacl",
@@ -66,11 +66,11 @@
       "name": "Pi Home",
       "about": "The home screen itself",
       "code": "https://github.com/RandyNorthrup/pi-home",
-      "version": "1.4.1",
-      "commit": "b5ae726fd7af88575183b3a235034ba5cc78f22c",
-      "date": 1798402087,
-      "size": 2600091,
-      "download": 1532928,
+      "version": "1.5.0",
+      "commit": "982e75c11f1def6d28c73ec50870ed8ef7e14f7e",
+      "date": 1798751645,
+      "size": 3084345,
+      "download": 1728512,
       "cover": "covers/pi-home.jpg"
     }
   ]
