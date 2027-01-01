@@ -30,11 +30,11 @@
       "more": "Thirty-one games and living worlds for a floor, a wall or a TV. Play with a finger, a mouse or game controllers. With a webcam that sees the picture, people play with their hands and feet. Whoever wants to join takes a place in the line with a phone.",
       "needs": "a projector, and a webcam to play with hands and feet",
       "code": "https://github.com/RandyNorthrup/pi-motion-games",
-      "version": "3.4.0",
-      "commit": "443050cb54bf1577b8b60ef46fa1aa36fdd47b82",
-      "date": 1798767774,
-      "size": 41475828,
-      "download": 39987200,
+      "version": "3.4.1",
+      "commit": "3b3925cfac628b28218b9e6c3b6064e348ae65e7",
+      "date": 1798780606,
+      "size": 41519817,
+      "download": 40007680,
       "packages": [
         "python3-opencv",
         "libturbojpeg0",
@@ -67,11 +67,11 @@
       "name": "Pi Home",
       "about": "The home screen itself",
       "code": "https://github.com/RandyNorthrup/pi-home",
-      "version": "1.5.0",
-      "commit": "982e75c11f1def6d28c73ec50870ed8ef7e14f7e",
-      "date": 1798751645,
-      "size": 3084345,
-      "download": 1728512,
+      "version": "1.5.2",
+      "commit": "d45a5cab93500cec14b0c9b7558a932fd744360e",
+      "date": 1798786486,
+      "size": 3104134,
+      "download": 1734656,
       "cover": "covers/pi-home.jpg"
     }
   ]
